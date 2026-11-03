@@ -1789,5 +1789,75 @@
       "Tweaked Weapons",
       "Patches"
     ]
+  },
+  "Typical Horrors VI": {
+    "url": "https://typicalcolors2.fandom.com/wiki/Typical_Horrors_VI",
+    "quote": {
+      "text": "Typical Horrors VI is here, and yet again the souls of the undead have risen from their dirt prison!",
+      "source": "Discord update log introduction."
+    },
+    "summary": [
+      "Typical Horrors VI is a major update released on November 2, 2026.",
+      "The headlining additions for Typical Horrors VI is a complete overhaul of the game's user interface and an early-access release of Competitive mode. This update also features several community-contributed weapon reskins, rebalances, maps, taunts, and more."
+    ],
+    "features": [
+      {
+        "label": "Weapons",
+        "items": [
+          "Dual Dread",
+          "Favoring Seas",
+          "Hellraiser"
+        ]
+      },
+      {
+        "label": "Maps",
+        "items": [
+          "Folly",
+          "Atlantis",
+          "DeGroot Keep",
+          "Showershore",
+          "Pervade",
+          "Waterbog"
+        ]
+      },
+      {
+        "label": "Cosmetics",
+        "items": [
+          "Pantheon Pacer",
+          "Asphodel Roamer",
+          "Bronze Bastion",
+          "Flame Grilled",
+          "Shadow of Styx",
+          "The 300th",
+          "Flag Finish",
+          "Olympian",
+          "Godsmith",
+          "Belvedere",
+          "Hypnus Somnus",
+          "Humble Hunter",
+          "Natural Instinct",
+          "Mamba Mori",
+          "Proud Vendetta"
+        ]
+      },
+      {
+        "label": "Tools",
+        "items": [
+          "Greek's Cosmetic So-crate"
+        ]
+      },
+      {
+        "label": "Taunts",
+        "items": [
+          "Caution Sign",
+          "Glistening Strut"
+        ]
+      }
+    ],
+    "also": [
+      "Tweaked Classes",
+      "Tweaked Weapons",
+      "Patches"
+    ]
   }
 }
