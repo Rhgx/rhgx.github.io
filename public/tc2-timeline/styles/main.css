@@ -242,6 +242,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .modal-title { font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
 .modal-body p, .modal-body ul { margin: 0; }
+.modal-body .modal-alias { margin-top: -6px; color: var(--muted); font-size: 15px; }
 .modal-summary[hidden], .modal-features[hidden], .modal-also[hidden] { display: none; }
 .modal-features { padding-top: 10px; border-top: 1px solid var(--edge-dim); }
 .modal-heading {

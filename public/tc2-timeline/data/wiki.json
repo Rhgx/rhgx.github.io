@@ -962,7 +962,7 @@
         ]
       },
       {
-        "label": "Gamemodes",
+        "label": "Experimental weapons",
         "items": [
           "All Sides",
           "Napalmer",
@@ -1107,7 +1107,7 @@
         ]
       },
       {
-        "label": "Gamemodes",
+        "label": "Experimental weapons",
         "items": [
           "Ranger's Rifle",
           "Aggressor",
@@ -1151,7 +1151,7 @@
         ]
       },
       {
-        "label": "Gamemodes",
+        "label": "Experimental weapons",
         "items": [
           "Immolator",
           "Silent Hunter"

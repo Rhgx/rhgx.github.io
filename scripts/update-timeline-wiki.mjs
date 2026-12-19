@@ -158,6 +158,16 @@ function summarize(title, wikitext) {
       also.push(label);
       continue;
     }
+    // Experimental Test tables list weapons, while sibling headings describe other modes.
+    if (label === 'Gamemodes') {
+      const sections = body.split(/^====\s*([^=].*?)\s*====\s*$/m);
+      const index = sections.indexOf('Experimental Test');
+      if (index !== -1) {
+        const weapons = listedItems(sections[index + 1]);
+        if (weapons.length) features.push({ label: 'Experimental weapons', items: weapons });
+        continue;
+      }
+    }
     const items = listedItems(body);
     if (items.length > 0) features.push({ label, items });
     else also.push(label);

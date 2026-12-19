@@ -11,8 +11,8 @@ function parseDate(iso) {
   return { year, month, day, serial: Date.UTC(year, month - 1, day) / dayMs };
 }
 
-function today() {
-  const now = new Date();
+// Discord announcements are UTC instants. Older date-only entries stay on their original day.
+function localDay(now) {
   return parseDate(`${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`);
 }
 
@@ -137,11 +137,19 @@ const wikiUrl = (title) => wikiBase + encodeURIComponent(title.replaceAll(' ', '
 // TC2 names that stay capitalized when a heading is lowercased ("Agent Update", "Intel Store").
 const properNouns = new Set(['Flanker', 'Trooper', 'Arsonist', 'Annihilator', 'Brute', 'Mechanic', 'Doctor', 'Marksman', 'Agent', 'Intel', 'Fittanium', 'Fitten']);
 
-// Wiki headings are title case ("Tweaked Weapons"); this reads them as a sentence,
-// "Tweaked weapons, new weapon models and patches.", keeping acronyms like "HUD".
+const changeLabels = new Map([
+  ['Tweaked Weapons', 'Weapon balance changes'],
+  ['Tweaked Classes', 'Class balance changes'],
+  ['New Weapon Models', 'Weapon remodels'],
+  ['New Cosmetic Models', 'Cosmetic remodels'],
+  ['Patches', 'Bug fixes'],
+  ['HUD Rehaul', 'HUD overhaul'],
+  ['Total Item Rehaul', 'Inventory overhaul'],
+  ['Shop/Inventory Optimization', 'Shop and inventory improvements'],
+]);
 function sentenceList(labels) {
   const lower = (word) => (/^[A-Z][a-z]+$/.test(word) && !properNouns.has(word) ? word.toLowerCase() : word);
-  const words = labels.map((label) => label.split(' ').map(lower).join(' '));
+  const words = labels.map((label) => (changeLabels.get(label) ?? label).split(' ').map(lower).join(' '));
   const list = words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
   return `${list.charAt(0).toUpperCase()}${list.slice(1)}.`;
 }
@@ -163,9 +171,11 @@ function openModal(update) {
   document.getElementById('modal-date').textContent = formatDate(update.date);
   document.getElementById('modal-title').textContent = update.name;
 
-  // A summary written in updates.json wins: it corrects wiki text that its own page doesn't
-  // back up. Otherwise the wiki's opening "X is a major update released on <date>" sentences
-  // are dropped, since the bar already says that; "also known as" ones stay for names like Homer.
+  const alias = document.getElementById('modal-alias');
+  alias.textContent = update.alias;
+  alias.hidden = !update.alias;
+
+  // Keep the wiki introduction as a fallback for updates without an edited summary.
   const [opening = '', changes = ''] = info?.summary ?? [];
   const kept = opening.split(/(?<=\.)\s+/).filter((sentence) => !/released on/i.test(sentence) || /also known as/i.test(sentence));
   const summary = document.getElementById('modal-summary');
@@ -182,7 +192,7 @@ function openModal(update) {
 
   const also = document.getElementById('modal-also');
   also.hidden = !info?.also?.length;
-  if (info?.also?.length) also.replaceChildren(element('span', 'modal-also-label', 'Also: '), sentenceList(info.also));
+  if (info?.also?.length) also.replaceChildren(element('span', 'modal-also-label', 'Other changes: '), sentenceList(info.also));
 
   document.getElementById('modal-wiki').href = info?.url ?? wikiUrl(update.name);
   modal.querySelector('.modal-body').scrollTop = 0;
@@ -200,7 +210,7 @@ const gapLabel = (from, to, order) => `${duration(from, to)} ${order === 'newest
 let observer = null;
 
 function render(updates, order) {
-  const now = today();
+  const now = localDay(new Date());
   const released = updates.filter((update) => daysBetween(update.date, now) >= 0);
   const latest = released[released.length - 1];
   const list = order === 'newest' ? [...updates].reverse() : updates;
@@ -276,8 +286,13 @@ async function init() {
     if (!Array.isArray(data)) throw new Error('Expected a list of updates');
     const text = (value) => (typeof value === 'string' ? value : '');
     updates = data
-      .filter((entry) => typeof entry?.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry?.date ?? ''))
-      .map((entry) => ({ name: entry.name, iso: entry.date, date: parseDate(entry.date), logo: text(entry.logo), summary: text(entry.summary) }))
+      .filter((entry) => typeof entry?.name === 'string'
+        && /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}Z)?$/.test(entry.date ?? '')
+        && Number.isFinite(Date.parse(entry.date)))
+      .map((entry) => {
+        const date = entry.date.endsWith('Z') ? localDay(new Date(entry.date)) : parseDate(entry.date);
+        return { name: entry.name, iso: entry.date, date, logo: text(entry.logo), alias: text(entry.alias), summary: text(entry.summary) };
+      })
       .sort((a, b) => a.date.serial - b.date.serial);
     wiki = await wikiRequest;
   } catch (error) {
