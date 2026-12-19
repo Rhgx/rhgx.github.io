@@ -1859,5 +1859,54 @@
       "Tweaked Weapons",
       "Patches"
     ]
+  },
+  "Fittmas 2026": {
+    "url": "https://typicalcolors2.fandom.com/wiki/Fittmas_2026",
+    "quote": {
+      "text": "Fittmas 2026 is here, and Kringle's arrival gives you nothing to fear!",
+      "source": "Discord update log introduction."
+    },
+    "summary": [
+      "Fittmas 2026, also known as Holiday 2026, is a major update released on December 15, 2026.",
+      "The headlining additions for Fittmas 2026 is the ability to edit the heads-up display and an overhaul to the Autobalance system."
+    ],
+    "features": [
+      {
+        "label": "Weapons",
+        "items": [
+          "One Man Jolly"
+        ]
+      },
+      {
+        "label": "Cosmetics",
+        "items": [
+          "Wartime Warmth",
+          "Westward",
+          "Fireside Fur",
+          "Nippy Neglector",
+          "Round Cap",
+          "Boutique Baubles",
+          "Cabin Fever",
+          "Merrymaker"
+        ]
+      },
+      {
+        "label": "Tools",
+        "items": [
+          "Holiday 2026 Frozen Crate"
+        ]
+      },
+      {
+        "label": "Taunts",
+        "items": [
+          "Death Rattle",
+          "Merciful Music"
+        ]
+      }
+    ],
+    "also": [
+      "Tweaked Weapons",
+      "Patches"
+    ]
   }
 }
