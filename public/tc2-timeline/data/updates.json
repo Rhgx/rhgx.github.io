@@ -1,8 +1,8 @@
 [
-  { "date": "2018-06-16", "name": "TCtully Update", "logo": "", "summary": "TCtully revisits several maps, fixes spawn and collision issues and gives the game a new loading screen." },
+  { "date": "2018-06-16", "name": "TCtully Update", "logo": "2018-06-tctully.webp", "summary": "TCtully revisits several maps, fixes spawn and collision issues and gives the game a new loading screen." },
   { "date": "2018-10-19", "name": "Halloween 2018", "logo": "", "summary": "Halloween 2018 brings Witches Brew and four other weapons, reworks Turbine and Rooftop, and adds three cosmetic crates." },
   { "date": "2021-02-08", "name": "Executive Update", "logo": "2021-02-executive.webp", "summary": "The Executive Update brings Gorge back into rotation, rebuilds several Vs. Bosses maps and introduces the Brutal Marksman as a boss." },
-  { "date": "2021-03-25", "name": "Fit with Fitten", "logo": "", "summary": "Fit with Fitten gives the classes a new look and introduces a dozen weapons, including the Mule Mauler 600." },
+  { "date": "2021-03-25", "name": "Fit with Fitten", "logo": "2021-03-fit-with-fitten.webp", "summary": "Fit with Fitten gives the classes a new look and introduces a dozen weapons, including the Mule Mauler 600." },
   { "date": "2021-06-11", "name": "Summer 2021", "logo": "2021-06-summer.webp", "summary": "Summer 2021 redesigns the HUD, map voting and loading screens, and changes how players earn achievements." },
   { "date": "2021-07-31", "name": "Total Anarchy", "logo": "2021-07-total-anarchy.webp", "summary": "Total Anarchy adds personal stats for kills, deaths and playtime by class, alongside new achievements and two summer crates." },
   { "date": "2021-11-01", "name": "Typical Horrors", "logo": "2021-11-halloween.webp", "summary": "Typical Horrors introduces contracts, random item drops and the Strange and Haunted item qualities. Several familiar maps get Halloween variants.", "alias": "Halloween 2021" },
